@@ -1,0 +1,9 @@
+{
+  "name": "alojoamenteinf-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API REST do projeto Alojamento & Reservas",
+  "scripts": {
+    "start": "node src/server.js"
+  }
+}
