@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Alojamento & Reservas",
+    "description": "Collection inicial da API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "alojamentoId", "value": "1" },
+    { "key": "hospedeId", "value": "1" },
+    { "key": "reservaId", "value": "1" },
+    { "key": "servicoId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Alojamentos",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alojamentos"
+          }
+        },
+        {
+          "name": "Filtrar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alojamentos?localidade=Porto&tipo=apartamento&capacidadeMin=2"
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Apartamento Centro\",\n  \"localidade\": \"Braga\",\n  \"tipo\": \"apartamento\",\n  \"capacidade\": 4\n}"
+            },
+            "url": "{{baseUrl}}/alojamentos"
+          }
+        },
+        {
+          "name": "Obter",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alojamentos/{{alojamentoId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hóspedes",
+      "item": [
+        {
+          "name": "Listar",
+          "request": { "method": "GET", "url": "{{baseUrl}}/hospedes" }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"nacionalidade\": \"Portugal\",\n  \"email\": \"maria@example.test\"\n}"
+            },
+            "url": "{{baseUrl}}/hospedes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Listar",
+          "request": { "method": "GET", "url": "{{baseUrl}}/reservas" }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alojamentoId\": 1,\n  \"hospedeId\": 1,\n  \"checkin\": \"2026-12-10\",\n  \"checkout\": \"2026-12-15\",\n  \"estado\": \"pendente\"\n}"
+            },
+            "url": "{{baseUrl}}/reservas"
+          }
+        },
+        {
+          "name": "Serviços da reserva",
+          "request": { "method": "GET", "url": "{{baseUrl}}/reservas/{{reservaId}}/servicos" }
+        }
+      ]
+    },
+    {
+      "name": "Serviços",
+      "item": [
+        {
+          "name": "Listar",
+          "request": { "method": "GET", "url": "{{baseUrl}}/servicos" }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Pequeno-almoço\",\n  \"preco\": 12.50\n}"
+            },
+            "url": "{{baseUrl}}/servicos"
+          }
+        }
+      ]
+    }
+  ]
+}
