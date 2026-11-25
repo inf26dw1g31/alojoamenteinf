@@ -1,19 +1,48 @@
-openapi: 3.0.3
+openapi: 3.0.0
 info:
-  title: API de Alojamentos e Reservas
+  title: Alojamento Local
   version: 1.0.0
-  description: Contrato REST para alojamentos locais, hóspedes, reservas e serviços extra.
+  description: 'gestão de alojamento local: alojamentos, hóspedes, reservas e serviços extra.'
+  contact:
+    name: Grupo inf26dw1g31
 servers:
-  - url: http://localhost:3000
-
+- url: http://localhost:8080
+  description: Servidor local (também usado pelo docker compose)
+tags:
+- name: AlojamentosController
+  description: Alojamentos (barcos, apartamentos, quartos, moradias)
+- name: HospedesController
+  description: Hóspedes responsáveis pelas reservas
+- name: ReservasController
+  description: Reservas e os seus serviços extra
+- name: ServicosController
+  description: Serviços extra que podem ser acrescentados às reservas
 paths:
   /alojamentos:
     get:
-      summary: Listar alojamentos
+      tags:
+      - AlojamentosController
+      operationId: retrieveAlojamentos
+      summary: Listar alojamentos (com filtros opcionais)
       parameters:
-        - $ref: '#/components/parameters/Localidade'
-        - $ref: '#/components/parameters/TipoAlojamento'
-        - $ref: '#/components/parameters/CapacidadeMin'
+      - name: localidade
+        in: query
+        description: Alojamentos desta localidade
+        schema:
+          type: string
+        example: Porto
+      - name: tipo
+        in: query
+        description: Tipo de alojamento
+        schema:
+          $ref: '#/components/schemas/TipoAlojamento'
+      - name: capacidadeMin
+        in: query
+        description: Alojamentos com pelo menos esta capacidade
+        schema:
+          type: integer
+          minimum: 1
+        example: 4
       responses:
         '200':
           description: Lista de alojamentos
@@ -23,15 +52,22 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Alojamento'
-        '400': { $ref: '#/components/responses/BadRequest' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
     post:
+      tags:
+      - AlojamentosController
+      operationId: createAlojamento
       summary: Criar alojamento
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AlojamentoInput'
+              $ref: '#/components/schemas/Alojamento'
+            examples:
+              Barco:
+                $ref: '#/components/examples/AlojamentoExemplo'
       responses:
         '201':
           description: Alojamento criado
@@ -39,13 +75,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Alojamento'
-        '400': { $ref: '#/components/responses/BadRequest' }
-
+        '400':
+          $ref: '#/components/responses/BadRequest'
   /alojamentos/{id}:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
+      tags:
+      - AlojamentosController
+      operationId: retrieveAlojamento
       summary: Obter um alojamento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
           description: Alojamento
@@ -53,15 +99,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Alojamento'
-        '404': { $ref: '#/components/responses/NotFound' }
+        '404':
+          $ref: '#/components/responses/NotFound'
     put:
+      tags:
+      - AlojamentosController
+      operationId: updateAlojamento
       summary: Atualizar alojamento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AlojamentoInput'
+              $ref: '#/components/schemas/Alojamento'
+            examples:
+              Barco:
+                $ref: '#/components/examples/AlojamentoExemplo'
       responses:
         '200':
           description: Alojamento atualizado
@@ -69,37 +131,76 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Alojamento'
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '404': { $ref: '#/components/responses/NotFound' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
     delete:
+      tags:
+      - AlojamentosController
+      operationId: deleteAlojamento
       summary: Apagar alojamento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
-        '204': { description: Alojamento apagado }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-
+        '204':
+          description: Alojamento apagado
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /alojamentos/{id}/reservas:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
-      summary: Reservas de um alojamento
+      tags:
+      - AlojamentosController
+      operationId: retrieveAlojamentoReservas
+      summary: Listar as reservas de um alojamento (relação 1:n)
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
-          description: Lista de reservas
+          description: Reservas do alojamento
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: '#/components/schemas/Reserva'
-        '404': { $ref: '#/components/responses/NotFound' }
-
+        '404':
+          $ref: '#/components/responses/NotFound'
   /hospedes:
     get:
-      summary: Listar hóspedes
+      tags:
+      - HospedesController
+      operationId: retrieveHospedes
+      summary: Listar hóspedes (com filtros opcionais)
       parameters:
-        - $ref: '#/components/parameters/Nome'
-        - $ref: '#/components/parameters/Nacionalidade'
+      - name: nome
+        in: query
+        description: Hóspedes cujo nome contém este texto
+        schema:
+          type: string
+        example: Silva
+      - name: nacionalidade
+        in: query
+        description: Hóspedes desta nacionalidade
+        schema:
+          type: string
+        example: Portuguesa
       responses:
         '200':
           description: Lista de hóspedes
@@ -109,15 +210,22 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Hospede'
-        '400': { $ref: '#/components/responses/BadRequest' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
     post:
+      tags:
+      - HospedesController
+      operationId: createHospede
       summary: Criar hóspede
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospedeInput'
+              $ref: '#/components/schemas/Hospede'
+            examples:
+              Hospede:
+                $ref: '#/components/examples/HospedeExemplo'
       responses:
         '201':
           description: Hóspede criado
@@ -125,13 +233,25 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Hospede'
-        '400': { $ref: '#/components/responses/BadRequest' }
-
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /hospedes/{id}:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
+      tags:
+      - HospedesController
+      operationId: retrieveHospede
       summary: Obter um hóspede
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
           description: Hóspede
@@ -139,15 +259,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Hospede'
-        '404': { $ref: '#/components/responses/NotFound' }
+        '404':
+          $ref: '#/components/responses/NotFound'
     put:
+      tags:
+      - HospedesController
+      operationId: updateHospede
       summary: Atualizar hóspede
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospedeInput'
+              $ref: '#/components/schemas/Hospede'
+            examples:
+              Hospede:
+                $ref: '#/components/examples/HospedeExemplo'
       responses:
         '200':
           description: Hóspede atualizado
@@ -155,40 +291,99 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Hospede'
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '404': { $ref: '#/components/responses/NotFound' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
     delete:
+      tags:
+      - HospedesController
+      operationId: deleteHospede
       summary: Apagar hóspede
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
-        '204': { description: Hóspede apagado }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-
+        '204':
+          description: Hóspede apagado
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /hospedes/{id}/reservas:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
-      summary: Reservas de um hóspede
+      tags:
+      - HospedesController
+      operationId: retrieveHospedeReservas
+      summary: Listar as reservas de um hóspede 
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
-          description: Lista de reservas
+          description: Reservas do hóspede
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: '#/components/schemas/Reserva'
-        '404': { $ref: '#/components/responses/NotFound' }
-
+        '404':
+          $ref: '#/components/responses/NotFound'
   /reservas:
     get:
-      summary: Listar reservas
+      tags:
+      - ReservasController
+      operationId: retrieveReservas
+      summary: Listar reservas (com filtros opcionais)
       parameters:
-        - $ref: '#/components/parameters/Checkin'
-        - $ref: '#/components/parameters/Checkout'
-        - $ref: '#/components/parameters/Estado'
-        - $ref: '#/components/parameters/AlojamentoId'
-        - $ref: '#/components/parameters/HospedeId'
+      - name: checkin
+        in: query
+        description: Reservas com entrada nesta data ou depois
+        schema:
+          type: string
+          format: date
+        example: '2026-12-01'
+      - name: checkout
+        in: query
+        description: Reservas com saída nesta data ou antes
+        schema:
+          type: string
+          format: date
+        example: '2026-12-31'
+      - name: estado
+        in: query
+        description: Estado da reserva
+        schema:
+          $ref: '#/components/schemas/EstadoReserva'
+      - name: alojamento
+        in: query
+        description: Reservas deste alojamento (id)
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: hospede
+        in: query
+        description: Reservas deste hóspede (id)
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
       responses:
         '200':
           description: Lista de reservas
@@ -198,15 +393,24 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Reserva'
-        '400': { $ref: '#/components/responses/BadRequest' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
     post:
+      tags:
+      - ReservasController
+      operationId: createReserva
       summary: Criar reserva
+      description: O valor total é calculado pelo servidor.
+        a outra reserva ativa do mesmo alojamento.
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReservaInput'
+              $ref: '#/components/schemas/Reserva'
+            examples:
+              Reserva:
+                $ref: '#/components/examples/ReservaExemplo'
       responses:
         '201':
           description: Reserva criada
@@ -214,15 +418,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Reserva'
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /reservas/{id}:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
+      tags:
+      - ReservasController
+      operationId: retrieveReserva
       summary: Obter uma reserva
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
           description: Reserva
@@ -230,15 +446,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Reserva'
-        '404': { $ref: '#/components/responses/NotFound' }
+        '404':
+          $ref: '#/components/responses/NotFound'
     put:
+      tags:
+      - ReservasController
+      operationId: updateReserva
       summary: Atualizar reserva
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReservaInput'
+              $ref: '#/components/schemas/Reserva'
+            examples:
+              Reserva:
+                $ref: '#/components/examples/ReservaExemplo'
       responses:
         '200':
           description: Reserva atualizada
@@ -246,67 +478,142 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Reserva'
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
     delete:
-      summary: Apagar reserva
+      tags:
+      - ReservasController
+      operationId: deleteReserva
+      summary: Apagar reserva (apaga também os seus serviços extra)
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
-        '204': { description: Reserva apagada }
-        '404': { $ref: '#/components/responses/NotFound' }
-
+        '204':
+          description: Reserva apagada
+        '404':
+          $ref: '#/components/responses/NotFound'
   /reservas/{id}/servicos:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
-      summary: Listar serviços de uma reserva
+      tags:
+      - ReservasController
+      operationId: retrieveReservaServicos
+      summary: Listar os serviços extra de uma reserva 
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
-          description: Serviços extra
+          description: Serviços da reserva
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ServicoExtra'
-        '404': { $ref: '#/components/responses/NotFound' }
+                  $ref: '#/components/schemas/ReservaServico'
+        '404':
+          $ref: '#/components/responses/NotFound'
     post:
-      summary: Acrescentar um serviço a uma reserva
+      tags:
+      - ReservasController
+      operationId: addReservaServico
+      summary: Acrescentar um serviço extra a uma reserva 
+      description: O valor total da reserva é recalculado.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              required: [servicoId]
-              properties:
-                servicoId:
-                  type: integer
+              $ref: '#/components/schemas/ReservaServico'
+            examples:
+              PequenoAlmoco:
+                $ref: '#/components/examples/ReservaServicoExemplo'
       responses:
-        '200':
-          description: Serviço acrescentado
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-
+        '201':
+          description: Serviço acrescentado à reserva
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaServico'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /reservas/{id}/servicos/{servicoId}:
-    parameters:
-      - $ref: '#/components/parameters/Id'
+    delete:
+      tags:
+      - ReservasController
+      operationId: removeReservaServico
+      summary: Retirar um serviço extra de uma reserva
+      description: O valor total da reserva é recalculado.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       - name: servicoId
         in: path
         required: true
         schema:
           type: integer
-    delete:
-      summary: Retirar um serviço da reserva
+          format: int64
+          minimum: 1
+        example: 1
       responses:
-        '204': { description: Serviço retirado }
-        '404': { $ref: '#/components/responses/NotFound' }
-
+        '204':
+          description: Serviço retirado da reserva
+        '404':
+          $ref: '#/components/responses/NotFound'
   /servicos:
     get:
-      summary: Listar serviços
+      tags:
+      - ServicosController
+      operationId: retrieveServicos
+      summary: Listar serviços extra (com filtros opcionais)
       parameters:
-        - $ref: '#/components/parameters/PrecoMax'
+      - name: precoMax
+        in: query
+        description: Serviços com preço igual ou inferior
+        schema:
+          type: number
+          minimum: 0
+        example: 20
+      - name: tipoPreco
+        in: query
+        description: Forma de cobrança do serviço
+        schema:
+          $ref: '#/components/schemas/TipoPreco'
       responses:
         '200':
           description: Lista de serviços
@@ -315,220 +622,377 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ServicoExtra'
-        '400': { $ref: '#/components/responses/BadRequest' }
+                  $ref: '#/components/schemas/Servico'
+        '400':
+          $ref: '#/components/responses/BadRequest'
     post:
-      summary: Criar serviço
+      tags:
+      - ServicosController
+      operationId: createServico
+      summary: Criar serviço extra
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ServicoExtraInput'
+              $ref: '#/components/schemas/Servico'
+            examples:
+              Servico:
+                $ref: '#/components/examples/ServicoExemplo'
       responses:
         '201':
           description: Serviço criado
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ServicoExtra'
-        '400': { $ref: '#/components/responses/BadRequest' }
-
+                $ref: '#/components/schemas/Servico'
+        '400':
+          $ref: '#/components/responses/BadRequest'
   /servicos/{id}:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
-      summary: Obter um serviço
+      tags:
+      - ServicosController
+      operationId: retrieveServico
+      summary: Obter um serviço extra
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
           description: Serviço
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ServicoExtra'
-        '404': { $ref: '#/components/responses/NotFound' }
+                $ref: '#/components/schemas/Servico'
+        '404':
+          $ref: '#/components/responses/NotFound'
     put:
-      summary: Atualizar serviço
+      tags:
+      - ServicosController
+      operationId: updateServico
+      summary: Atualizar serviço extra
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ServicoExtraInput'
+              $ref: '#/components/schemas/Servico'
+            examples:
+              Servico:
+                $ref: '#/components/examples/ServicoExemplo'
       responses:
         '200':
           description: Serviço atualizado
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ServicoExtra'
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '404': { $ref: '#/components/responses/NotFound' }
+                $ref: '#/components/schemas/Servico'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
     delete:
-      summary: Apagar serviço
+      tags:
+      - ServicosController
+      operationId: deleteServico
+      summary: Apagar serviço extra
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
-        '204': { description: Serviço apagado }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-
+        '204':
+          description: Serviço apagado
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /servicos/{id}/reservas:
-    parameters:
-      - $ref: '#/components/parameters/Id'
     get:
-      summary: Reservas que incluem um serviço
+      tags:
+      - ServicosController
+      operationId: retrieveServicoReservas
+      summary: Listar as reservas que incluem um serviço 
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
       responses:
         '200':
-          description: Lista de reservas
+          description: Reservas com o serviço
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: '#/components/schemas/Reserva'
-        '404': { $ref: '#/components/responses/NotFound' }
-
+        '404':
+          $ref: '#/components/responses/NotFound'
 components:
-  parameters:
-    Id:
-      name: id
-      in: path
-      required: true
-      schema:
-        type: integer
-        minimum: 1
-    Localidade:
-      name: localidade
-      in: query
-      schema:
-        type: string
-    TipoAlojamento:
-      name: tipo
-      in: query
-      schema:
-        type: string
-        enum: [barco, apartamento, quarto, moradia]
-    CapacidadeMin:
-      name: capacidadeMin
-      in: query
-      schema:
-        type: integer
-        minimum: 1
-    Nome:
-      name: nome
-      in: query
-      schema:
-        type: string
-    Nacionalidade:
-      name: nacionalidade
-      in: query
-      schema:
-        type: string
-    Checkin:
-      name: checkin
-      in: query
-      description: Data mínima de entrada
-      schema:
-        type: string
-        format: date
-    Checkout:
-      name: checkout
-      in: query
-      description: Data máxima de saída
-      schema:
-        type: string
-        format: date
-    Estado:
-      name: estado
-      in: query
-      schema:
-        type: string
-        enum: [pendente, confirmada, cancelada, concluida]
-    AlojamentoId:
-      name: alojamento
-      in: query
-      schema:
-        type: integer
-    HospedeId:
-      name: hospede
-      in: query
-      schema:
-        type: integer
-    PrecoMax:
-      name: precoMax
-      in: query
-      schema:
-        type: number
-        minimum: 0
-
   responses:
     BadRequest:
-      description: Pedido ou parâmetro inválido
+      description: Pedido inválido
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
     NotFound:
       description: Recurso não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
     Conflict:
-      description: Conflito de dados ou sobreposição de reservas
-
+      description: Conflito com o estado atual dos recursos
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
   schemas:
-    AlojamentoInput:
-      type: object
-      required: [nome, localidade, tipo, capacidade]
-      properties:
-        nome: { type: string }
-        localidade: { type: string }
-        tipo: { type: string, enum: [barco, apartamento, quarto, moradia] }
-        capacidade: { type: integer, minimum: 1 }
+    TipoAlojamento:
+      type: string
+      enum:
+      - barco
+      - apartamento
+      - quarto
+      - moradia
+    EstadoReserva:
+      type: string
+      enum:
+      - pendente
+      - confirmada
+      - cancelada
+      - concluida
+    TipoPreco:
+      type: string
+      enum:
+      - por_pessoa
+      - por_noite
+      - por_reserva
     Alojamento:
-      allOf:
-        - $ref: '#/components/schemas/AlojamentoInput'
-        - type: object
-          required: [id]
-          properties:
-            id: { type: integer }
-
-    HospedeInput:
+      title: Alojamento
       type: object
-      required: [nome, nacionalidade, email]
       properties:
-        nome: { type: string }
-        nacionalidade: { type: string }
-        email: { type: string, format: email }
-    Hospede:
-      allOf:
-        - $ref: '#/components/schemas/HospedeInput'
-        - type: object
-          required: [id]
-          properties:
-            id: { type: integer }
-
-    ReservaInput:
-      type: object
-      required: [alojamentoId, hospedeId, checkin, checkout]
-      properties:
-        alojamentoId: { type: integer }
-        hospedeId: { type: integer }
-        checkin: { type: string, format: date }
-        checkout: { type: string, format: date }
-        estado:
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+        nome:
           type: string
-          enum: [pendente, confirmada, cancelada, concluida]
-    Reserva:
-      allOf:
-        - $ref: '#/components/schemas/ReservaInput'
-        - type: object
-          required: [id]
-          properties:
-            id: { type: integer }
-
-    ServicoExtraInput:
+          maxLength: 100
+        tipo:
+          $ref: '#/components/schemas/TipoAlojamento'
+        localidade:
+          type: string
+          maxLength: 60
+        morada:
+          type: string
+          maxLength: 150
+          nullable: true
+        capacidade:
+          type: integer
+          minimum: 1
+        precoNoite:
+          type: number
+          minimum: 0
+        descricao:
+          type: string
+          maxLength: 255
+          nullable: true
+      required:
+      - nome
+      - tipo
+      - localidade
+      - capacidade
+      - precoNoite
+      additionalProperties: false
+    Hospede:
+      title: Hospede
       type: object
-      required: [nome, preco]
       properties:
-        nome: { type: string }
-        preco: { type: number, minimum: 0 }
-    ServicoExtra:
-      allOf:
-        - $ref: '#/components/schemas/ServicoExtraInput'
-        - type: object
-          required: [id]
-          properties:
-            id: { type: integer }
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 100
+        telefone:
+          type: string
+          maxLength: 30
+          nullable: true
+        nacionalidade:
+          type: string
+          maxLength: 40
+        documento:
+          type: string
+          maxLength: 40
+          nullable: true
+      required:
+      - nome
+      - email
+      - nacionalidade
+      additionalProperties: false
+    Reserva:
+      title: Reserva
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+        alojamentoId:
+          type: integer
+          format: int64
+          minimum: 1
+        hospedeId:
+          type: integer
+          format: int64
+          minimum: 1
+        checkin:
+          type: string
+          format: date
+        checkout:
+          type: string
+          format: date
+          description: Tem de ser posterior ao checkin
+        numHospedes:
+          type: integer
+          minimum: 1
+          description: Não pode ultrapassar a capacidade do alojamento
+        estado:
+          $ref: '#/components/schemas/EstadoReserva'
+        valorTotal:
+          type: number
+          readOnly: true
+          description: Noites x preço por noite + serviços extra (calculado pelo servidor)
+      required:
+      - alojamentoId
+      - hospedeId
+      - checkin
+      - checkout
+      - numHospedes
+      additionalProperties: false
+    Servico:
+      title: Servico
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 60
+        descricao:
+          type: string
+          maxLength: 255
+          nullable: true
+        preco:
+          type: number
+          minimum: 0
+        tipoPreco:
+          $ref: '#/components/schemas/TipoPreco'
+      required:
+      - nome
+      - preco
+      - tipoPreco
+      additionalProperties: false
+    ReservaServico:
+      title: ReservaServico
+      description: Um serviço extra associado a uma reserva 
+      type: object
+      properties:
+        servicoId:
+          type: integer
+          format: int64
+          minimum: 1
+        nome:
+          type: string
+          readOnly: true
+        tipoPreco:
+          allOf:
+          - $ref: '#/components/schemas/TipoPreco'
+          readOnly: true
+        quantidade:
+          type: integer
+          minimum: 1
+          default: 1
+        precoUnitario:
+          type: number
+          readOnly: true
+          description: Preço do serviço no momento em que foi acrescentado
+      required:
+      - servicoId
+      additionalProperties: false
+    Erro:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+  examples:
+    AlojamentoExemplo:
+      value:
+        nome: 
+        tipo: barco
+        localidade: Matosinhos
+        morada: Porto de Leixões, 4450-208 Matosinhos
+        capacidade: 4
+        precoNoite: 115.0
+        descricao: Barco-casa junto à praia de Matosinhos
+    HospedeExemplo:
+      value:
+        nome: Rita Gonçalves
+        email: rita.goncalves@example.com
+        telefone: +351 931 222 333
+        nacionalidade: Portuguesa
+        documento: CC 99887766
+    ReservaExemplo:
+      value:
+        alojamentoId: 2
+        hospedeId: 5
+        checkin: '2027-03-10'
+        checkout: '2027-03-13'
+        numHospedes: 2
+        estado: pendente
+    ServicoExemplo:
+      value:
+        nome: Flores no quarto
+        descricao: Ramo de flores da época à chegada
+        preco: 18.0
+        tipoPreco: por_reserva
+    ReservaServicoExemplo:
+      value:
+        servicoId: 1
+        quantidade: 1
