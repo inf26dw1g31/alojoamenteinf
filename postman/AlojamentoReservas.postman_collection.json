@@ -1,118 +1,1648 @@
 {
   "info": {
-    "name": "Alojamento & Reservas",
-    "description": "Collection inicial da API REST",
+    "_postman_id": "cf99d32c-d886-4f46-a3ef-a8e2d7a5dab6",
+    "name": "Alojamento Local (inf26dw1g31)",
+    "description": "API de alojamento local.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3000" },
-    { "key": "alojamentoId", "value": "1" },
-    { "key": "hospedeId", "value": "1" },
-    { "key": "reservaId", "value": "1" },
-    { "key": "servicoId", "value": "1" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "novoAlojamentoId",
+      "value": ""
+    },
+    {
+      "key": "novoHospedeId",
+      "value": ""
+    },
+    {
+      "key": "novoServicoId",
+      "value": ""
+    },
+    {
+      "key": "novaReservaId",
+      "value": ""
+    }
   ],
   "item": [
     {
-      "name": "Alojamentos",
+      "name": "1. Alojamentos",
       "item": [
         {
-          "name": "Listar",
+          "name": "Listar alojamentos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/alojamentos"
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos"
+              ]
+            }
           }
         },
         {
-          "name": "Filtrar",
+          "name": "Obter alojamento 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/alojamentos?localidade=Porto&tipo=apartamento&capacidadeMin=2"
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos",
+                "1"
+              ]
+            }
           }
         },
         {
-          "name": "Criar",
+          "name": "Criar alojamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });",
+                  "pm.collectionVariables.set(\"novoAlojamentoId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos"
+              ]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Apartamento Centro\",\n  \"localidade\": \"Braga\",\n  \"tipo\": \"apartamento\",\n  \"capacidade\": 4\n}"
-            },
-            "url": "{{baseUrl}}/alojamentos"
+              "raw": "{\n  \"nome\": \"Sleepboat Leixões\",\n  \"tipo\": \"barco\",\n  \"localidade\": \"Matosinhos\",\n  \"morada\": \"Porto de Leixões, 4450-208 Matosinhos\",\n  \"capacidade\": 4,\n  \"precoNoite\": 115.0,\n  \"descricao\": \"Barco-casa junto à praia de Matosinhos\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
           }
         },
         {
-          "name": "Obter",
+          "name": "Obter alojamento criado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/alojamentos/{{alojamentoId}}"
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos/{{novoAlojamentoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos",
+                "{{novoAlojamentoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar alojamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos/{{novoAlojamentoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos",
+                "{{novoAlojamentoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Sleepboat Leixões\",\n  \"tipo\": \"barco\",\n  \"localidade\": \"Matosinhos\",\n  \"morada\": \"Porto de Leixões, 4450-208 Matosinhos\",\n  \"capacidade\": 4,\n  \"precoNoite\": 125.0,\n  \"descricao\": \"Barco-casa renovado junto à praia de Matosinhos\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Apagar alojamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos/{{novoAlojamentoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos",
+                "{{novoAlojamentoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obter alojamento apagado (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos/{{novoAlojamentoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos",
+                "{{novoAlojamentoId}}"
+              ]
+            }
           }
         }
       ]
     },
     {
-      "name": "Hóspedes",
+      "name": "2. Hóspedes",
       "item": [
         {
-          "name": "Listar",
-          "request": { "method": "GET", "url": "{{baseUrl}}/hospedes" }
+          "name": "Listar hóspedes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes"
+              ]
+            }
+          }
         },
         {
-          "name": "Criar",
+          "name": "Obter hóspede 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar hóspede",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });",
+                  "pm.collectionVariables.set(\"novoHospedeId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes"
+              ]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"nacionalidade\": \"Portugal\",\n  \"email\": \"maria@example.test\"\n}"
+              "raw": "{\n  \"nome\": \"Rita Gonçalves\",\n  \"email\": \"rita.goncalves@example.com\",\n  \"telefone\": \"+351 931 222 333\",\n  \"nacionalidade\": \"Portuguesa\",\n  \"documento\": \"CC 99887766\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar hóspede",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes/{{novoHospedeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes",
+                "{{novoHospedeId}}"
+              ]
             },
-            "url": "{{baseUrl}}/hospedes"
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Rita Gonçalves\",\n  \"email\": \"rita.goncalves@example.com\",\n  \"telefone\": \"+351 931 444 555\",\n  \"nacionalidade\": \"Portuguesa\",\n  \"documento\": \"CC 99887766\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
           }
         }
       ]
     },
     {
-      "name": "Reservas",
+      "name": "3. Serviços extra",
       "item": [
         {
-          "name": "Listar",
-          "request": { "method": "GET", "url": "{{baseUrl}}/reservas" }
-        },
-        {
-          "name": "Criar",
+          "name": "Listar serviços",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
           "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"alojamentoId\": 1,\n  \"hospedeId\": 1,\n  \"checkin\": \"2026-12-10\",\n  \"checkout\": \"2026-12-15\",\n  \"estado\": \"pendente\"\n}"
-            },
-            "url": "{{baseUrl}}/reservas"
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos"
+              ]
+            }
           }
         },
         {
-          "name": "Serviços da reserva",
-          "request": { "method": "GET", "url": "{{baseUrl}}/reservas/{{reservaId}}/servicos" }
+          "name": "Obter serviço 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servicos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar serviço",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });",
+                  "pm.collectionVariables.set(\"novoServicoId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Flores no quarto\",\n  \"descricao\": \"Ramo de flores da época à chegada\",\n  \"preco\": 18.0,\n  \"tipoPreco\": \"por_reserva\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar serviço",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/servicos/{{novoServicoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos",
+                "{{novoServicoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Flores no quarto\",\n  \"descricao\": \"Ramo de flores da época à chegada\",\n  \"preco\": 20.0,\n  \"tipoPreco\": \"por_reserva\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     },
     {
-      "name": "Serviços",
+      "name": "4. Reservas",
       "item": [
         {
-          "name": "Listar",
-          "request": { "method": "GET", "url": "{{baseUrl}}/servicos" }
+          "name": "Listar reservas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            }
+          }
         },
         {
-          "name": "Criar",
+          "name": "Obter reserva 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });",
+                  "pm.collectionVariables.set(\"novaReservaId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Pequeno-almoço\",\n  \"preco\": 12.50\n}"
+              "raw": "{\n  \"alojamentoId\": 2,\n  \"hospedeId\": {{novoHospedeId}},\n  \"checkin\": \"2027-03-10\",\n  \"checkout\": \"2027-03-13\",\n  \"numHospedes\": 2,\n  \"estado\": \"pendente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Obter reserva criada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/{{novaReservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "{{novaReservaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Confirmar reserva (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/{{novaReservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "{{novaReservaId}}"
+              ]
             },
-            "url": "{{baseUrl}}/servicos"
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alojamentoId\": 2,\n  \"hospedeId\": {{novoHospedeId}},\n  \"checkin\": \"2027-03-10\",\n  \"checkout\": \"2027-03-13\",\n  \"numHospedes\": 2,\n  \"estado\": \"confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Filtros",
+      "description": "Filtros através de parâmetros HTTP (query string).",
+      "item": [
+        {
+          "name": "Alojamentos no Porto do tipo quarto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos?localidade=Porto&tipo=quarto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos"
+              ],
+              "query": [
+                {
+                  "key": "localidade",
+                  "value": "Porto"
+                },
+                {
+                  "key": "tipo",
+                  "value": "quarto"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Alojamentos para 6 ou mais pessoas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos?capacidadeMin=6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos"
+              ],
+              "query": [
+                {
+                  "key": "capacidadeMin",
+                  "value": "6"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hóspedes com 'Silva' no nome",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes?nome=Silva",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "Silva"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hóspedes de nacionalidade francesa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes?nacionalidade=Francesa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes"
+              ],
+              "query": [
+                {
+                  "key": "nacionalidade",
+                  "value": "Francesa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reservas confirmadas a partir de 1 de dezembro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas?checkin=2026-12-01&estado=confirmada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "checkin",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "estado",
+                  "value": "confirmada"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reservas de dezembro do alojamento 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas?checkin=2026-12-01&checkout=2026-12-31&alojamento=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "checkin",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "checkout",
+                  "value": "2026-12-31"
+                },
+                {
+                  "key": "alojamento",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Serviços até 10 euros cobrados por noite",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servicos?precoMax=10&tipoPreco=por_noite",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos"
+              ],
+              "query": [
+                {
+                  "key": "precoMax",
+                  "value": "10"
+                },
+                {
+                  "key": "tipoPreco",
+                  "value": "por_noite"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Relações 1:n",
+      "description": "Um alojamento tem várias reservas; um hóspede tem várias reservas.",
+      "item": [
+        {
+          "name": "Reservas do alojamento 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos/1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos",
+                "1",
+                "reservas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reservas do hóspede 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes/1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes",
+                "1",
+                "reservas"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Relação m:n (reservas e serviços)",
+      "description": "Tabela de ligação reserva_servico. Acrescentar ou retirar um serviço recalcula o valor total da reserva.",
+      "item": [
+        {
+          "name": "Serviços da reserva 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "servicos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reservas com o serviço 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servicos/1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos",
+                "1",
+                "reservas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Acrescentar serviço à reserva criada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/{{novaReservaId}}/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "{{novaReservaId}}",
+                "servicos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servicoId\": {{novoServicoId}},\n  \"quantidade\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Serviços da reserva criada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/{{novaReservaId}}/servicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "{{novaReservaId}}",
+                "servicos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Valor total recalculado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta em JSON\", function () { pm.response.to.be.json; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/{{novaReservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "{{novaReservaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retirar serviço da reserva criada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/{{novaReservaId}}/servicos/{{novoServicoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "{{novaReservaId}}",
+                "servicos",
+                "{{novoServicoId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Erros esperados",
+      "item": [
+        {
+          "name": "Reserva inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reserva com datas sobrepostas (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alojamentoId\": 2,\n  \"hospedeId\": 1,\n  \"checkin\": \"2027-03-12\",\n  \"checkout\": \"2027-03-15\",\n  \"numHospedes\": 2,\n  \"estado\": \"pendente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reserva acima da capacidade (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alojamentoId\": 2,\n  \"hospedeId\": 1,\n  \"checkin\": \"2027-05-01\",\n  \"checkout\": \"2027-05-03\",\n  \"numHospedes\": 5,\n  \"estado\": \"pendente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Checkout antes do checkin (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alojamentoId\": 2,\n  \"hospedeId\": 1,\n  \"checkin\": \"2027-05-10\",\n  \"checkout\": \"2027-05-08\",\n  \"numHospedes\": 2,\n  \"estado\": \"pendente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hóspede com email repetido (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Rita Gonçalves\",\n  \"email\": \"ana.ferreira@example.com\",\n  \"telefone\": \"+351 931 222 333\",\n  \"nacionalidade\": \"Portuguesa\",\n  \"documento\": \"CC 99887766\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Apagar alojamento com reservas (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Apagar serviço usado em reservas (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servicos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Campo obrigatório em falta (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alojamentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alojamentos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Sem tipo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Limpeza",
+      "description": "Repõe a base de dados no estado inicial.",
+      "item": [
+        {
+          "name": "Apagar reserva criada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/{{novaReservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "{{novaReservaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Apagar serviço criado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/servicos/{{novoServicoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "servicos",
+                "{{novoServicoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Apagar hóspede criado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hospedes/{{novoHospedeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hospedes",
+                "{{novoHospedeId}}"
+              ]
+            }
           }
         }
       ]
