@@ -132,7 +132,7 @@ O modelo completo, com todas as colunas e as regras de integridade, está em [`d
 | `alojamento` | 30 | | Recusado se tiver reservas (409) |
 | `hospede` | 30 | | Recusado se tiver reservas (409) |
 | `servico` | 30 | | Recusado se estiver em reservas (409) |
-| `reserva` | 30 | `alojamento_id`, `hospede_id` | Apaga os seus serviços extra (cascata) |
+| `reserva` | 30 | `alojamento_id`, `hospede_id` | Apaga os seus serviços extra (ON DELETE CASCADE) |
 | `reserva_servico` | 30 | `reserva_id`, `servico_id` | |
 
 Os dados são fictícios.
