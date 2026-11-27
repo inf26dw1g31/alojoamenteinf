@@ -18,13 +18,8 @@
 4. [Modelo de dados](#4-modelo-de-dados)
 5. [Recursos e endpoints](#5-recursos-e-endpoints)
 6. [Regras de negócio](#6-regras-de-negócio)
-7. [Estrutura do repositório](#7-estrutura-do-repositório)
-8. [Instalação e execução](#8-instalação-e-execução)
-9. [Testes com o Postman](#9-testes-com-o-postman)
-10. [Organização do trabalho](#10-organização-do-trabalho)
-11. [Utilização de ferramentas de IA](#11-utilização-de-ferramentas-de-ia)
-12. [Referências](#12-referências)
-
+7. [Instalação e execução](#8-instalação-e-execução)
+8. [Testes com o Postman](#9-testes-com-o-postman)
 ---
 
 ## 1. Tema
