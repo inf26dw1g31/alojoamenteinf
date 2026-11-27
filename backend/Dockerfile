@@ -1,8 +1,22 @@
-# Imagem do MySQL com a base de dados alojamento_local já carregada.
-# Os scripts em /docker-entrypoint-initdb.d/ correm automaticamente no primeiro arranque
-# (quando o volume de dados ainda está vazio).
-FROM mysql:8.4
+# Imagem da API (Node.js + Express).
+# O contexto de build é a raiz do repositório (ver docker-compose.yml),
+# para a imagem poder incluir o contrato docs/openapi/openapi.yaml.
+FROM node:20-alpine
 
-ENV MYSQL_DATABASE=alojamento_local
+WORKDIR /app
 
-COPY alojamento_local.sql /docker-entrypoint-initdb.d/01-alojamento_local.sql
+# Dependências primeiro, para aproveitar a cache do Docker
+COPY backend/package*.json ./
+RUN npm install --omit=dev
+
+# Código e contrato OpenAPI
+COPY backend/src ./src
+COPY docs/openapi/openapi.yaml ./openapi/openapi.yaml
+
+ENV NODE_ENV=production \
+    PORT=8080 \
+    OPENAPI_PATH=/app/openapi/openapi.yaml
+
+EXPOSE 8080
+
+CMD ["npm", "start"]
