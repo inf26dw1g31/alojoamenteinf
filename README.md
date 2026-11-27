@@ -226,31 +226,10 @@ valorTotal = noites × precoNoite + Σ serviços
 
 O preço de cada serviço fica guardado na reserva (`preco_unitario`) no momento em que é acrescentado, por isso alterar o preço de um serviço não muda as reservas já feitas.
 
-## 7. Estrutura do repositório
 
-```
-.
-├── README.md                   Relatório (este ficheiro)
-├── docker-compose.yml          Aplicação multi-container
-├── backend/                    API Node.js (Express + mysql2)
-│   ├── Dockerfile
-│   ├── package.json
-│   └── src/                    config · routes · controllers · services · models · middlewares
-├── database/
-│   ├── Dockerfile              Imagem MySQL com os dados
-│   └── schema.sql              Tabelas e 30 registos por tabela
-├── docs/
-│   ├── openapi/openapi.yaml    Contrato OpenAPI 3.0
-│   ├── er-model.md             Modelo entidade-relacionamento
-│   └── desenho-recursos.md     Desenho orientado a recursos
-├── postman/
-│   └── AlojamentoReservas.postman_collection.json
-└── frontend/                   Reservado para uma interface Web (fora do âmbito deste momento)
-```
+## 7. Instalação e execução
 
-## 8. Instalação e execução
-
-### 8.1 Com Docker (recomendado)
+### 7.1 Com Docker (recomendado)
 
 Requisitos: Docker Desktop (ou Docker Engine com o plugin compose).
 
@@ -276,7 +255,7 @@ docker compose pull
 docker compose up
 ```
 
-### 8.2 Sem Docker (MySQL e Node.js locais)
+### 7.2 Sem Docker (MySQL e Node.js locais)
 
 ```bash
 mysql -u root -p --default-character-set=utf8mb4 < database/schema.sql
@@ -287,7 +266,7 @@ npm start
 
 Os dados de ligação por omissão são `localhost`, `root`, `12345678`, `alojamento_local`; ver as variáveis de ambiente em [`backend/README.md`](backend/README.md).
 
-### 8.3 Publicar as imagens no DockerHub
+### 7.3 Publicar as imagens no DockerHub
 
 ```bash
 docker login
@@ -295,7 +274,7 @@ docker compose build
 docker compose push
 ```
 
-## 9. Testes com o Postman
+## 8. Testes com o Postman
 
 Importar [`postman/AlojamentoReservas.postman_collection.json`](postman/AlojamentoReservas.postman_collection.json) no Postman. A coleção tem 46 pedidos em 9 pastas:
 
@@ -310,46 +289,7 @@ Importar [`postman/AlojamentoReservas.postman_collection.json`](postman/Alojamen
 
 Cada pedido tem um teste ao código de estado. Os pedidos de criação guardam o `id` devolvido em variáveis da coleção (`novoHospedeId`, `novaReservaId`, etc.), usadas pelos pedidos seguintes. Para correr tudo de uma vez: **Run collection**, com a base de dados no estado inicial. O endereço da API está na variável `baseUrl` (`http://localhost:8080`).
 
-## 10. Organização do trabalho
-
-| Responsável | Pasta de trabalho | Entregável |
-| --- | --- | --- |
-| Backend | `backend/` | API REST Node.js e integração MySQL |
-| API/Docs | `docs/openapi/` e `postman/` | Contrato OpenAPI e collection |
-| Base de dados | `database/` | Modelo ER, esquema e dados |
-| Frontend | `frontend/` | Aplicação Web (não exigida neste momento) |
-
-_[Completar com o nome do elemento responsável por cada parte.]_
-
-## 11. Utilização de ferramentas de IA
-
-> _Secção a rever e completar pelo grupo antes da entrega: confirmar a lista, acrescentar o uso feito por cada elemento e escrever a reflexão crítica._
-
-**Ferramenta:** Claude (Anthropic), através da aplicação claude.ai.
-
-### 11.1 Prompts principais e contributo
-
-| # | Prompt (resumido) | O que a ferramenta produziu | O que o grupo fez com o resultado |
-| --- | --- | --- | --- |
-| 1 | "Dá-me ideias para concluir esta avaliação" (com o enunciado em anexo) | Quatro propostas de tema com recursos, relações 1:n e m:n e filtros | Escolhemos o tema de alojamento local |
-| 2 | "Dá-me apenas os passos a fazer conforme o que foi lecionado" (com os slides de REST, Node.js e OpenAPI) | Plano em 8 passos alinhado com os slides | _[completar]_ |
-| 3 | "Faz-me o passo 1" | Desenho dos recursos: URIs, métodos, filtros, códigos de estado, relações, schemas e diagrama ER | _[completar: o que foi revisto ou alterado]_ |
-| 4 | "Vamos fazer isto" (passo 2, base de dados) | Script SQL com 5 tabelas, chaves estrangeiras, restrições e 30 registos por tabela | _[confirmar: testado no MySQL local]_ |
-| 5 | "Faz o resto que falta adicionar a este projeto" | Contrato OpenAPI, configuração Docker, coleção do Postman e esboço do relatório | Ficheiros integrados na estrutura do repositório |
-| 6 | Pedido para juntar o trabalho à estrutura já existente no repositório | Backend em `backend/src` (camadas do grupo), correção do Docker e atualização da documentação | _[completar: o que foi testado, corrigido e alterado]_ |
-
-### 11.2 Como foi validado
-
-- A ferramenta testou as rotas, os controllers, os serviços e os modelos numa base de dados de teste com os mesmos dados, usando a sequência da coleção do Postman (45 pedidos com o código de estado esperado). A validação pelo contrato OpenAPI, o MySQL real e o Docker não foram testados pela ferramenta.
-- _[completar: testes feitos pelo grupo com o Docker e com a coleção do Postman]_
-
-### 11.3 Reflexão crítica
-
-_[A escrever pelo grupo. Sugestões de pontos: em que partes a IA poupou tempo; que erros ou suposições foi preciso corrigir; que partes o grupo teve de perceber bem para conseguir explicar na apresentação; limites da ferramenta.]_
-
-## 12. Referências
-
-- Slides de Desenvolvimento Web I: *REST Services*, *Node.js* e *OpenAPI 3.0* (UMAIA).
+- Slides: *REST Services*, *Node.js* e *OpenAPI 3.0*.
 - OpenAPI Specification 3.0: https://spec.openapis.org/oas/v3.0.3
 - Express: https://expressjs.com/
 - express-openapi-validator: https://cdimascio.github.io/express-openapi-validator-documentation/
