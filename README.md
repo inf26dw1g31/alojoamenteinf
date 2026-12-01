@@ -48,6 +48,7 @@
 7. [Instalação e execução](#7-instalação-e-execução)
 8. [Testes com o Postman](#8-testes-com-o-postman)
 9. [Referências](#9-referências)
+10. [Galeria](#10-galeria)
 ---
 
 ## 1. Tema
@@ -321,3 +322,53 @@ Cada pedido tem um teste ao código de estado. Os pedidos de criação guardam o
 - mysql2: https://sidorares.github.io/node-mysql2/docs
 - Imagem oficial do MySQL: https://hub.docker.com/_/mysql
 - Docker Compose: https://docs.docker.com/compose/
+
+## 10. Galeria
+
+Capturas de ecrã da aplicação a funcionar. As imagens estão em [`docs/images/`](docs/images/).
+
+### Docker
+
+| | |
+| --- | --- |
+| ![Construção das imagens (`docker compose build`)](docs/images/01-docker-build.png) | ![Publicação no DockerHub e arranque (`push` e `up`)](docs/images/02-docker-push-up.png) |
+| Construção das imagens (`docker compose build`) | Publicação no DockerHub e arranque (`push` e `up`) |
+| ![MySQL pronto e API ligada à base de dados](docs/images/03-docker-api-a-correr.png) | ![Os 2 containers no Docker Desktop](docs/images/04-docker-desktop.png) |
+| MySQL pronto e API ligada à base de dados | Os 2 containers no Docker Desktop |
+| ![Os 2 repositórios públicos no DockerHub](docs/images/05-dockerhub.png) | |
+| Os 2 repositórios públicos no DockerHub |  |
+
+### Documentação OpenAPI (Swagger UI)
+
+| | |
+| --- | --- |
+| ![Endpoints de Alojamentos](docs/images/06-swagger-alojamentos.png) | ![Endpoints de Hóspedes](docs/images/07-swagger-hospedes.png) |
+| Endpoints de Alojamentos | Endpoints de Hóspedes |
+| ![Endpoints de Reservas (incluindo a relação m:n)](docs/images/08-swagger-reservas.png) | ![Endpoints de Serviços extra](docs/images/09-swagger-servicos.png) |
+| Endpoints de Reservas (incluindo a relação m:n) | Endpoints de Serviços extra |
+| ![Schemas: valores permitidos (enums)](docs/images/10-schemas-enums.png) | ![Schema Alojamento](docs/images/11-schema-alojamento.png) |
+| Schemas: valores permitidos (enums) | Schema Alojamento |
+| ![Schema Hóspede](docs/images/12-schema-hospede.png) | ![Schema Reserva](docs/images/13-schema-reserva.png) |
+| Schema Hóspede | Schema Reserva |
+| ![Schema Serviço](docs/images/14-schema-servico.png) | ![Schemas ReservaServico e Erro](docs/images/15-schema-reservaservico-erro.png) |
+| Schema Serviço | Schemas ReservaServico e Erro |
+
+### Pedidos e filtros
+
+| | |
+| --- | --- |
+| ![`GET /alojamentos`: lista em JSON](docs/images/16-get-alojamentos.png) | ![Filtros combinados (localidade, tipo e capacidade)](docs/images/17-filtros-parametros.png) |
+| `GET /alojamentos`: lista em JSON | Filtros combinados (localidade, tipo e capacidade) |
+| ![Filtro sem resultados: lista vazia com código 200](docs/images/18-filtros-sem-resultados.png) | ![Filtro `localidade=Porto` e `capacidadeMin=4`](docs/images/19-filtros-resultado.png) |
+| Filtro sem resultados: lista vazia com código 200 | Filtro `localidade=Porto` e `capacidadeMin=4` |
+
+### Testes com o Postman
+
+| | |
+| --- | --- |
+| ![Run collection: 78 testes, 0 falhas](docs/images/20-postman-78-testes.png) | ![Reserva aceite (201) e reserva com datas sobrepostas (409)](docs/images/23-postman-201-vs-409.png) |
+| Run collection: 78 testes, 0 falhas | Reserva aceite (201) e reserva com datas sobrepostas (409) |
+| ![Reserva criada (201) com o valor total calculado](docs/images/21-postman-reserva-201.png) | ![Datas sobrepostas: erro 409](docs/images/22-postman-reserva-409.png) |
+| Reserva criada (201) com o valor total calculado | Datas sobrepostas: erro 409 |
+| ![Serviços extra de uma reserva (relação m:n)](docs/images/24-postman-relacao-mn.png) | |
+| Serviços extra de uma reserva (relação m:n) |  |
