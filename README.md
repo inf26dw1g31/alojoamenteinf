@@ -49,6 +49,7 @@
 8. [Testes com o Postman](#8-testes-com-o-postman)
 9. [Referências](#9-referências)
 10. [Galeria](#10-galeria)
+11. [Utilização de IA](#11-utilização-de-ia)
 ---
 
 ## 1. Tema
@@ -372,3 +373,53 @@ Capturas de ecrã da aplicação a funcionar. As imagens estão em [`docs/images
 | Reserva criada (201) com o valor total calculado | Datas sobrepostas: erro 409 |
 | ![Serviços extra de uma reserva (relação m:n)](docs/images/24-postman-relacao-mn.png) | |
 | Serviços extra de uma reserva (relação m:n) |  |
+
+## 11. Utilização de IA
+
+Conforme pedido no enunciado, cada elemento descreve as ferramentas de IA que usou,
+as prompts principais, o contributo para o resultado e uma reflexão crítica.
+
+### Giovana Lima (A046364)
+
+**Ferramenta:** Claude (Anthropic), com acesso ao repositório e ao navegador.
+
+**Prompts principais**
+
+| # | Prompt |
+| --- | --- |
+| 1 | "Analisa o repositório do projeto e explica-me a estrutura de forma simples." |
+| 2 | "Verifica cada requisito e lista do que falta." |
+| 3 | "Antes de eu apagar o ficheiro database/docker-compose.yml, confirma se é usado em algum lado do projeto." |
+| 4 | "Ajuda a publicar as imagens Docker no DockerHub." |
+| 5 | "Explica o que é o Docker Compose, o que faz e para que serve." |
+
+**O que eu fiz e decidi**
+- Defini as prioridades do trabalho com base no enunciado do M2.
+- Instalei e configurei o ambiente Docker no meu computador (Docker Desktop e WSL).
+- Clonei o repositório e corri a aplicação com `docker compose up`.
+- Criei a conta `inf26dw1g31` no DockerHub, construí e publiquei as 2 imagens.
+- Testei a API no Swagger: listagem de alojamentos e filtros combinados.
+- Importei e corri a collection do Postman (78 testes, 0 falhas).
+- Testei as regras de negócio: reserva aceite (201) e reserva com datas sobrepostas (409).
+- Tirei e selecionei as capturas de ecrã para a galeria e enviei-as para o GitHub.
+- Pedi a verificação de todas as dependências antes de apagar qualquer ficheiro.
+
+**Reflexão crítica**
+- A IA foi útil para verificar o trabalho de forma sistemática, comparando cada
+  requisito do enunciado com o que estava no repositório.
+- Usei a IA como apoio e não como substituto: todas as decisões foram minhas e
+  nenhuma alteração foi publicada sem a minha revisão.
+- Validei os resultados por mim, correndo a aplicação no meu computador e
+  testando-a no Swagger e no Postman, em vez de confiar apenas no que a IA dizia.
+- Pedir à IA para confirmar as dependências antes de apagar ficheiros mostrou ser
+  uma boa prática, porque evita partir o projeto.
+- Também usei a IA para aprender: pedi explicações sobre o Docker Compose e o
+  Swagger.
+
+### Tonilson Aguiar (A050175)
+
+_A preencher._
+
+### César Maia (A048619)
+
+_A preencher._
