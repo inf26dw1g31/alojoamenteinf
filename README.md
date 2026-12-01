@@ -21,6 +21,22 @@
 | [`frontend/`](frontend/) | Vazia (o M2 não inclui front end) |
 | [`docker-compose.yml`](docker-compose.yml) | Arranca os 2 containers (MySQL + API) |
 
+## Tecnologias
+
+- [Node.js](https://nodejs.org/): servidor da API
+- [Express](https://expressjs.com/): framework para criar as rotas da API
+- [MySQL 8.4](https://www.mysql.com/): base de dados
+- [Docker](https://www.docker.com/) e [Docker Compose](https://docs.docker.com/compose/): containers da aplicação
+- [OpenAPI 3.0](https://spec.openapis.org/oas/v3.0.3): documentação da API
+- [Postman](https://www.postman.com/): testes da API
+
+### Bibliotecas
+
+- `mysql2`: ligação do Node.js ao MySQL
+- `express-openapi-validator`: valida os pedidos com o contrato OpenAPI
+- `swagger-ui-express`: mostra a documentação em `/api-docs`
+- `js-yaml`: lê o ficheiro `openapi.yaml`
+
 ## Índice
 
 1. [Tema](#1-tema)
