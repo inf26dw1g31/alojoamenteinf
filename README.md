@@ -20,6 +20,7 @@
 6. [Regras de negócio](#6-regras-de-negócio)
 7. [Instalação e execução](#7-instalação-e-execução)
 8. [Testes com o Postman](#8-testes-com-o-postman)
+9. [Referências](#9-referências)
 ---
 
 ## 1. Tema
@@ -283,6 +284,8 @@ Importar [`postman/AlojamentoReservas.postman_collection.json`](postman/Alojamen
 | 9 | Limpeza dos registos criados |
 
 Cada pedido tem um teste ao código de estado. Os pedidos de criação guardam o `id` devolvido em variáveis da coleção (`novoHospedeId`, `novaReservaId`, etc.), usadas pelos pedidos seguintes. Para correr tudo de uma vez: **Run collection**, com a base de dados no estado inicial. O endereço da API está na variável `baseUrl` (`http://localhost:8080`).
+
+## 9. Referências
 
 - Slides: *REST Services*, *Node.js* e *OpenAPI 3.0*.
 - OpenAPI Specification 3.0: https://spec.openapis.org/oas/v3.0.3
