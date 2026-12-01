@@ -400,8 +400,9 @@ paths:
       - ReservasController
       operationId: createReserva
       summary: Criar reserva
-      description: O valor total é calculado pelo servidor.
-        a outra reserva ativa do mesmo alojamento.
+      description: >-
+        O valor total é calculado pelo servidor. Se as datas se sobrepuserem
+        às de outra reserva ativa do mesmo alojamento, o pedido devolve erro 409.
       requestBody:
         required: true
         content:
@@ -964,7 +965,7 @@ components:
   examples:
     AlojamentoExemplo:
       value:
-        nome: 
+        nome: Barco Atlântico
         tipo: barco
         localidade: Matosinhos
         morada: Porto de Leixões, 4450-208 Matosinhos

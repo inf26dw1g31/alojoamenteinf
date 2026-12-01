@@ -7,7 +7,7 @@
 | Grupo | inf26dw1g31 |
 | Elementos | A046364 - Giovana Lima<br>A050175 - Tonilson Aguiar<br>A048619 - César Maia |
 | Repositório | https://github.com/inf26dw1g31/alojoamenteinf |
-| Imagens Docker | `inf26dw1g31/alojamento-api` · `inf26dw1g31/alojamento-mysql` |
+| Imagens Docker | [inf26dw1g31/alojamento-api](https://hub.docker.com/r/inf26dw1g31/alojamento-api) · [inf26dw1g31/alojamento-mysql](https://hub.docker.com/r/inf26dw1g31/alojamento-mysql) |
 | Base URI | `http://localhost:8080` |
 
 ## Organização do repositório
