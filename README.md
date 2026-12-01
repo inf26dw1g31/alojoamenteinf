@@ -18,8 +18,8 @@
 4. [Modelo de dados](#4-modelo-de-dados)
 5. [Recursos e endpoints](#5-recursos-e-endpoints)
 6. [Regras de negócio](#6-regras-de-negócio)
-7. [Instalação e execução](#8-instalação-e-execução)
-8. [Testes com o Postman](#9-testes-com-o-postman)
+7. [Instalação e execução](#7-instalação-e-execução)
+8. [Testes com o Postman](#8-testes-com-o-postman)
 ---
 
 ## 1. Tema
