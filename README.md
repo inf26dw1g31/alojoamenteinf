@@ -10,6 +10,17 @@
 | Imagens Docker | `inf26dw1g31/alojamento-api` · `inf26dw1g31/alojamento-mysql` |
 | Base URI | `http://localhost:8080` |
 
+## Organização do repositório
+
+| Pasta / ficheiro | Conteúdo |
+| --- | --- |
+| [`backend/`](backend/) | API em Node.js + Express (código em `src/` e `Dockerfile`) |
+| [`database/`](database/) | Base de dados MySQL: `schema.sql` (tabelas e dados) e `Dockerfile` |
+| [`docs/`](docs/) | Documentação: contrato OpenAPI, modelo de dados e desenho dos recursos |
+| [`postman/`](postman/) | Collection do Postman para testar a API |
+| [`frontend/`](frontend/) | Vazia (o M2 não inclui front end) |
+| [`docker-compose.yml`](docker-compose.yml) | Arranca os 2 containers (MySQL + API) |
+
 ## Índice
 
 1. [Tema](#1-tema)
