@@ -22,7 +22,7 @@ const naoEncontrado = (req, res) => {
   res.status(404).json({ message: 'Recurso não encontrado.' });
 };
 
-// eslint-disable-next-line no-unused-vars
+
 const tratarErros = (err, req, res, next) => {
   if (err instanceof HttpError) {
     return res.status(err.status).json({ message: err.message });
