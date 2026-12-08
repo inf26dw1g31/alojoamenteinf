@@ -1,4 +1,4 @@
-// Controller de reserva: CRUD e relação m:n com os serviços extra.
+
 const service = require('../services/reservaService');
 const { executar, param } = require('./executar');
 
