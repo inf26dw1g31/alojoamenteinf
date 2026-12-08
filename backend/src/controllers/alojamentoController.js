@@ -1,4 +1,4 @@
-// Controller de alojamento: traduz pedidos HTTP em chamadas ao serviço.
+// traduz pedidos HTTP em chamadas ao serviço.
 const service = require('../services/alojamentoService');
 const { executar, param } = require('./executar');
 
