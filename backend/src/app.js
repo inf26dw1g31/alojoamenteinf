@@ -1,6 +1,4 @@
-// Aplicação Express.
-// Abordagem design-first: o contrato docs/openapi/openapi.yaml valida cada pedido
-// (express-openapi-validator) e gera a documentação interativa em /api-docs (Swagger UI).
+
 const fs = require('fs');
 const express = require('express');
 const yaml = require('js-yaml');
@@ -30,10 +28,10 @@ app.use(OpenApiValidator.middleware({
   validateResponses: false,
 }));
 
-// Recursos
+
 app.use(routes);
 
-// Erros
+
 app.use(naoEncontrado);
 app.use(tratarErros);
 
