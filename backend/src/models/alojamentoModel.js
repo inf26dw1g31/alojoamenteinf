@@ -1,4 +1,4 @@
-// Acesso à tabela alojamento. As colunas são convertidas para os nomes da API (camelCase).
+// Acesso à tabela alojamento. As colunas são convertidas para os nomes da API.
 const { query } = require('../config/db');
 
 const COLS = 'id, nome, tipo, localidade, morada, capacidade, preco_noite AS precoNoite, descricao';
