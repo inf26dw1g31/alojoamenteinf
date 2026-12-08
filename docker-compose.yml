@@ -1,12 +1,12 @@
 # Aplicação multi-container: MySQL + API Node.js
-#   Arrancar:          docker compose up --build
-#   Parar:             docker compose down
-#   Repor os dados:    docker compose down -v   (apaga o volume; o schema.sql volta a correr)
-#   Publicar imagens:  docker compose push      (depois de docker login)
+#   Arrancar com imagens do Docker Hub: docker compose up -d
+#   Parar:                           docker compose down
+#   Repor os dados:                  docker compose down -v; docker compose up -d
+#   Construir localmente:           docker compose -f docker-compose.yml -f docker-compose.build.yml build
+#   Publicar imagens:               docker compose -f docker-compose.yml -f docker-compose.build.yml push
 
 services:
   mysql:
-    build: ./database
     image: inf26dw1g31/alojamento-mysql:1.0
     container_name: alojamento-mysql
     environment:
@@ -22,9 +22,6 @@ services:
       retries: 30
 
   api:
-    build:
-      context: .                     # raiz do repositório: a imagem precisa de backend/ e de docs/openapi/
-      dockerfile: backend/Dockerfile
     image: inf26dw1g31/alojamento-api:1.0
     container_name: alojamento-api
     environment:

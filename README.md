@@ -19,7 +19,8 @@
 | [`docs/`](docs/) | Documentação: contrato OpenAPI, modelo de dados e desenho dos recursos |
 | [`postman/`](postman/) | Collection do Postman para testar a API |
 | [`frontend/`](frontend/) | Vazia (o M2 não inclui front end) |
-| [`docker-compose.yml`](docker-compose.yml) | Arranca os 2 containers (MySQL + API) |
+| [`docker-compose.yml`](docker-compose.yml) | Arranca os 2 containers (MySQL + API) com imagens publicadas no Docker Hub |
+| [`docker-compose.build.yml`](docker-compose.build.yml) | Acrescenta a construção local das duas imagens |
 
 ## Tecnologias
 
@@ -258,8 +259,11 @@ O preço de cada serviço fica guardado na reserva (`preco_unitario`) no momento
 
 Requisitos: Docker Desktop (ou Docker Engine com o plugin compose).
 
+Para executar as imagens publicadas no Docker Hub, sem construir localmente:
+
 ```bash
-docker compose up --build
+docker compose pull
+docker compose up -d
 ```
 
 - API: http://localhost:8080
@@ -270,14 +274,13 @@ O primeiro arranque demora alguns segundos, enquanto o MySQL carrega os dados. P
 
 ```bash
 docker compose down -v
-docker compose up --build
+docker compose up -d
 ```
 
-Para usar as imagens publicadas no DockerHub, sem as construir:
+Para construir as imagens localmente e arrancar a aplicação:
 
 ```bash
-docker compose pull
-docker compose up
+docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
 ```
 
 ### 7.2 Sem Docker (MySQL e Node.js locais)
@@ -295,8 +298,8 @@ Os dados de ligação por omissão são `localhost`, `root`, `12345678`, `alojam
 
 ```bash
 docker login
-docker compose build
-docker compose push
+docker compose -f docker-compose.yml -f docker-compose.build.yml build
+docker compose -f docker-compose.yml -f docker-compose.build.yml push
 ```
 
 ## 8. Testes com o Postman
@@ -418,7 +421,32 @@ as prompts principais, o contributo para o resultado e uma reflexão crítica.
 
 ### Tonilson Aguiar (A050175)
 
-_A preencher._
+**Ferramentas:** Gemini (Google) e ChatGPT (OpenAI), usados como apoio na definição da estrutura inicial do projeto, revisão técnica, testes e configuração Docker.
+
+**Prompts principais**
+
+| # | Prompt |
+| --- | --- |
+| 1 | "Ajuda-me a estruturar uma base inicial simples para uma API REST em Node.js com pastas organizadas, para servir de ponto de partida à equipa." |
+| 2 | "Revê este ficheiro openapi.yaml e verifica se existem exemplos inválidos, descrições incompletas ou incoerências com as rotas da API." |
+| 3 | "Sugere cenários de teste para validar CRUD, filtros HTTP, relações 1:n e m:n, cálculo do valor total e códigos de erro 400, 404 e 409." |
+| 4 | "Como separar o docker-compose.yml de execução do ficheiro de build local usando apenas imagens do Docker Hub, sem afetar testes já existentes?" |
+| 5 | "Como isolar os contentores e as portas deste projeto para evitar conflitos com outros serviços Docker e com o MySQL local?" |
+
+
+- Criei a estrutura inicial do repositório e um sistema base de exemplo em Node.js para servir de modelo e ponto de partida para o grupo trabalhar de forma organizada.
+- Coordenei a divisão inicial do trabalho com a equipa: arranquei com a base do backend enquanto o César avançou com o contrato OpenAPI e a base de dados, tendo posteriormente pegado nessa estrutura inicial para concluir toda a implementação do backend.
+- Revi o contrato `docs/openapi/openapi.yaml` e corrigi o campo `nome` vazio em `AlojamentoExemplo` e a descrição incompleta do endpoint `POST /reservas`.
+- Executei testes funcionais completos à API em Docker (CRUD nos 4 recursos, filtros por query params, relações 1:n e m:n, recálculo de `valorTotal` e respostas 400, 404 e 409), mantendo o isolamento das portas `8080` e `3307`.
+- Separei a configuração multi-container em dois ficheiros (`docker-compose.yml` apenas para execução a partir das imagens do Docker Hub e `docker-compose.build.yml` para construção local) e criei o `.dockerignore` na raiz.
+- Validei ambos os ficheiros com `docker compose config` e testei o arranque isolado do `docker-compose.yml` numa pasta temporária sem o código-fonte ao lado.
+- Atualizei a documentação (`README.md` e `database/README.md`) com os links públicos do Docker Hub e os novos comandos de execução/build, além de limpar ficheiros placeholder desnecessários no backend.
+
+**Conclusaõ**
+- O Gemini e o ChatGPT foram úteis para comparar opções de organização de pastas no arranque do trabalho, estruturar casos de teste mais abrangentes e identificar pequenos erros de configuração no OpenAPI e no Docker.
+- As ferramentas serviram apenas como apoio técnico: a estrutura base, a articulação com o resto do grupo e todas as decisões de arquitetura foram revistas e aplicadas por mim.
+- Não confiei nas respostas geradas sem validação prática; cada correção foi confirmada localmente correndo os contentores, testando os pedidos à API e verificando que os 78 testes do Postman da equipa não eram afetados.
+- Separar o ficheiro de execução do ficheiro de build ajudou-me a consolidar a diferença entre construir imagens em desenvolvimento e distribuir uma aplicação pronta a correr noutra máquina através do Docker Hub.
 
 ### César Maia (A048619)
 

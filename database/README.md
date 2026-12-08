@@ -15,9 +15,15 @@ O script apaga e volta a criar o schema `alojamento_local`, por isso repõe semp
 
 ## Com Docker
 
-O `docker-compose.yml` constrói esta imagem. O script só corre quando o volume de dados está vazio; para o voltar a correr:
+O `docker-compose.yml` usa a imagem publicada no Docker Hub. Para construir a imagem localmente e arrancar a aplicação:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
+```
+
+O script só corre quando o volume de dados está vazio; para o voltar a correr com a imagem publicada:
 
 ```bash
 docker compose down -v
-docker compose up --build
+docker compose up -d
 ```

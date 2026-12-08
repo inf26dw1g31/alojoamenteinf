@@ -1,0 +1,12 @@
+# Construir: docker compose -f docker-compose.yml -f docker-compose.build.yml build
+# Arrancar com build: docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
+# Publicar: docker compose -f docker-compose.yml -f docker-compose.build.yml push
+
+services:
+  mysql:
+    build: ./database
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
