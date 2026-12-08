@@ -449,5 +449,17 @@ as prompts principais, o contributo para o resultado e uma reflexão crítica.
 - Separar o ficheiro de execução do ficheiro de build ajudou-me a consolidar a diferença entre construir imagens em desenvolvimento e distribuir uma aplicação pronta a correr noutra máquina através do Docker Hub.
 
 ### César Maia (A048619)
+ **Ferramentas:** Utilizei Claude(Anthropic) para apoio na estrutura principal do projeto e na revisão de código ou erros sucintos no meio do desenvolvimento de algumas tarefas.
 
-_A preencher._
+ **Prompts principais**
+ 
+| # | Prompt |
+| --- | --- |
+| 1 | "Ajuda-me a criar exemplos de serviços Node.js com 'mysql2' e fazer ligação a um ficheiro db.js " |
+| 2 | "Revê o código do meu alojamentocontroller para ter a certeza de que não vai haver erro com o resto das hierarquias" |
+| 3 | "O que achas que devo melhorar nos meus serviços?"
+
+** Conclusão **
+- O claude foi uma boa ferramenta para me conseguir organizar e agendar algumas das tarefas que ainda estavam por fazer ou rever em questões de código devido a falhas.
+- Consegui resolver e documentar bastante informação daquilo que pesquisei para resolver os problemas de routes e services que tive no backend.
+- Tentei ao máximo perguntar várias vezes se a rota que ele me aconselhava era realmente a correta conforme os ficheiros que fui criando para o projeto, pois muitas vezes as falhas tornavam-se constantes.
