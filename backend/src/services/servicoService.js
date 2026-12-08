@@ -27,7 +27,7 @@ const apagar = async (id) => {
   if (!(await servicos.apagar(id))) throw new HttpError(404, 'Serviço não encontrado.');
 };
 
-// Relação m:n: reservas que incluem o serviço
+
 const listarReservas = async (id) => {
   await obterOuFalhar(id);
   return reservas.listarPorServico(id);
