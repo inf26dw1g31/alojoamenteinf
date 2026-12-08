@@ -1,4 +1,4 @@
-// Controller de servico: traduz pedidos HTTP em chamadas ao serviço.
+
 const service = require('../services/servicoService');
 const { executar, param } = require('./executar');
 
