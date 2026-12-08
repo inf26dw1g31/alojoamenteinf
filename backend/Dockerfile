@@ -1,6 +1,3 @@
-# Imagem da API (Node.js + Express).
-# O contexto de build é a raiz do repositório (ver docker-compose.yml),
-# para a imagem poder incluir o contrato docs/openapi/openapi.yaml.
 FROM node:20-alpine
 
 WORKDIR /app
@@ -9,7 +6,7 @@ WORKDIR /app
 COPY backend/package*.json ./
 RUN npm install --omit=dev
 
-# Código e contrato OpenAPI
+
 COPY backend/src ./src
 COPY docs/openapi/openapi.yaml ./openapi/openapi.yaml
 
